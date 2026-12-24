@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07182d">
+<title>Temperature Escape Room | Physics XI</title>
+<style>
+:root{--bg:#061426;--panel:#0c2340;--panel2:#102d4d;--cyan:#55e6ff;--blue:#238bff;--text:#eaf7ff;--muted:#9bb6cb;--line:rgba(105,210,255,.2);--green:#50e3a4;--red:#ff7185;--gold:#ffd166}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#123d61 0,#081b31 34%,#061426 72%);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.wrap{width:min(920px,100%);margin:auto;padding:18px 16px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}.brand{font-size:.78rem;letter-spacing:.18em;color:var(--cyan);font-weight:800}.status{font-size:.72rem;border:1px solid var(--line);padding:7px 10px;border-radius:99px;color:var(--green);background:#0a2a36}
+.hero,.panel{border:1px solid var(--line);background:linear-gradient(145deg,rgba(17,48,78,.96),rgba(8,28,49,.96));border-radius:22px;box-shadow:0 18px 55px #0005}.hero{padding:clamp(22px,5vw,42px);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #55e6ff22;border-radius:50%;right:-70px;top:-80px;box-shadow:0 0 0 25px #55e6ff08,0 0 0 55px #55e6ff05}.eyebrow{color:var(--cyan);font-size:.72rem;font-weight:800;letter-spacing:.2em}.hero h1{font-size:clamp(2rem,7vw,4.2rem);line-height:.98;margin:12px 0 8px;max-width:650px}.hero h1 span{color:var(--cyan);text-shadow:0 0 25px #55e6ff55}.sub{color:var(--muted);max-width:620px;line-height:1.6}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.chip{font-size:.72rem;padding:7px 10px;border-radius:99px;border:1px solid var(--line);color:#c8eaff;background:#0b2845}
+.panel{padding:clamp(18px,4vw,28px);margin-top:16px}.panel h2{margin:0 0 8px;font-size:1.35rem}.muted{color:var(--muted);line-height:1.55;font-size:.92rem}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.field label{display:block;font-size:.78rem;color:#b9d7eb;margin-bottom:7px}.field input{width:100%;background:#06182b;border:1px solid #285071;color:white;padding:14px;border-radius:12px;outline:none}.field input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #55e6ff18}
+.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:800;color:#031626;background:linear-gradient(100deg,var(--cyan),#7cbaff);box-shadow:0 7px 24px #2abfff26}.btn:disabled{opacity:.35;cursor:not-allowed}.btn.secondary{background:#173a5b;color:#dff6ff;border:1px solid var(--line);box-shadow:none}.btn.ghost{background:transparent;color:var(--cyan);border:1px solid var(--line);box-shadow:none}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.hidden{display:none!important}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.room{padding:15px;border:1px solid var(--line);border-radius:15px;background:#0a2038}.room .num{font-size:.7rem;color:var(--cyan);letter-spacing:.12em}.room strong{display:block;margin:6px 0}.room small{color:var(--muted)}.room.locked{opacity:.55}
+.hud{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px}.hudbox{background:#071a2d;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:.8rem;color:#ccecff}.progress{height:8px;background:#06182b;border-radius:20px;overflow:hidden;margin:12px 0 20px}.progress>div{height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));width:0;transition:width .25s}
+.qmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.tag{font-size:.7rem;border-radius:99px;padding:6px 9px;background:#103b5a;color:var(--cyan)}.question{font-size:clamp(1.08rem,3.5vw,1.45rem);line-height:1.45;margin:10px 0 18px}.options{display:grid;gap:10px}.option{width:100%;text-align:left;border:1px solid #285071;background:#081d33;color:#e8f6ff;border-radius:13px;padding:14px;display:flex;gap:11px;align-items:flex-start;line-height:1.4}.option .letter{width:26px;height:26px;flex:0 0 26px;border-radius:8px;background:#123b5b;color:var(--cyan);display:grid;place-items:center;font-weight:800;font-size:.8rem}.option.selected{border-color:var(--cyan);background:#103451}.option.correct{border-color:var(--green);background:#0b3b37}.option.wrong{border-color:var(--red);background:#401e30}
+.feedback{margin-top:14px;border-radius:13px;padding:13px;background:#09283a;border:1px solid var(--line);line-height:1.5;font-size:.9rem}.feedback.good{border-color:#50e3a477}.feedback.bad{border-color:#ff718577}
+.resultscore{font-size:3.2rem;font-weight:900;color:var(--cyan);line-height:1}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}.stat{padding:13px;background:#071a2d;border:1px solid var(--line);border-radius:12px}.stat b{display:block;font-size:1.15rem}.stat small{color:var(--muted)}
+.note{font-size:.78rem;color:var(--muted);line-height:1.55;margin-top:14px}.footer{text-align:center;color:#66859e;font-size:.72rem;margin:22px 0}.adminbox{background:#071a2d;border:1px dashed #36718f;border-radius:12px;padding:12px;margin-top:16px}
+@media(max-width:560px){.wrap{padding:12px 12px 28px}.formgrid{grid-template-columns:1fr}.grid2{grid-template-columns:1fr 1fr}.summary{grid-template-columns:1fr 1fr}.summary .stat:last-child{grid-column:span 2}.hero{border-radius:18px}.panel{border-radius:18px}.hud{align-items:flex-start}.hudbox{font-size:.72rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">MAN 4 KEDIRI • PHYSICS LAB</div><div class="status">● SYSTEM ONLINE</div></div>
+
+  <section id="home">
+    <div class="hero">
+      <div class="eyebrow">CONFIDENTIAL SCIENCE MISSION / 001</div>
+      <h1>TEMPERATURE<br><span>ESCAPE ROOM</span></h1>
+      <p class="sub">The Secret of Four Temperature Scales. Pecahkan 20 tantangan, buka empat ruang laboratorium, dan pulihkan sistem pengukuran suhu.</p>
+      <div class="chips"><span class="chip">4 LEVEL</span><span class="chip">20 QUESTIONS</span><span class="chip">EASY → HOTS</span><span class="chip">PHYSICS XI</span></div>
+    </div>
+    <div class="panel">
+      <h2>Identitas Agen</h2><p class="muted">Masukkan identitas sebelum memulai misi. Gunakan nama lengkap agar hasil mudah direkap guru.</p>
+      <div class="formgrid">
+        <div class="field"><label for="studentName">Nama lengkap</label><input id="studentName" maxlength="80" placeholder="Nama peserta didik" autocomplete="name"></div>
+        <div class="field"><label for="studentClass">Kelas</label><input id="studentClass" maxlength="30" placeholder="Contoh: XI-A"></div>
+      </div>
+      <div class="actions"><button class="btn" id="startBtn">MULAI MISI →</button></div>
+      <p class="note">Setiap jawaban bernilai 5 poin. Baca umpan balik setelah menjawab untuk memahami konsep, bukan sekadar mengejar skor.</p>
+    </div>
+    <div class="panel">
+      <h2>Peta Misi</h2><div class="grid2">
+        <div class="room"><span class="num">ROOM 01</span><strong>Temperature Code</strong><small>Konsep suhu & termometer • 5 soal</small></div>
+        <div class="room"><span class="num">ROOM 02</span><strong>Four Scales</strong><small>Konversi skala suhu • 5 soal</small></div>
+        <div class="room"><span class="num">ROOM 03</span><strong>Calibration Room</strong><small>Kalibrasi & analisis • 5 soal</small></div>
+        <div class="room"><span class="num">ROOM 04</span><strong>Final Mystery</strong><small>Penalaran & HOTS • 5 soal</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="game" class="hidden">
+    <div class="panel">
+      <div class="hud"><div class="hudbox" id="agentHud">AGEN: —</div><div class="hudbox">SKOR <b id="scoreHud">0</b>/100</div><div class="hudbox" id="countHud">01/20</div></div>
+      <div class="qmeta"><span class="tag" id="roomTag">ROOM 01</span><span class="tag" id="levelTag">MUDAH</span></div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <div class="muted" id="roomTitle">TEMPERATURE CODE</div>
+      <h2 class="question" id="questionText"></h2>
+      <div class="options" id="options"></div>
+      <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+      <div class="actions"><button class="btn" id="nextBtn" disabled>LANJUTKAN →</button><button class="btn secondary" id="quitBtn">Akhiri</button></div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="hero">
+      <div class="eyebrow">MISSION REPORT / DECLASSIFIED</div>
+      <h1>MISSION<br><span>COMPLETE</span></h1>
+      <p class="sub" id="resultName"></p>
+      <div class="resultscore" id="finalScore">0</div><div class="muted">SKOR AKHIR / 100</div>
+      <div class="summary">
+        <div class="stat"><b id="correctStat">0/20</b><small>Jawaban benar</small></div>
+        <div class="stat"><b id="durationStat">0:00</b><small>Durasi</small></div>
+        <div class="stat"><b id="gradeStat">—</b><small>Kategori</small></div>
+      </div>
+      <p class="muted" id="resultMessage"></p>
+    </div>
+    <div class="panel">
+      <h2>Status pengiriman hasil</h2>
+      <p class="muted" id="saveStatus">Menyimpan hasil...</p>
+      <div class="actions"><button class="btn" id="downloadBtn">UNDUH HASIL (.CSV)</button><button class="btn secondary" id="retryBtn">ULANGI MISI</button></div>
+      <p class="note">Hasil juga tersimpan di perangkat ini. Untuk rekap terpusat seluruh kelas, hubungkan game dengan Google Sheets menggunakan petunjuk pada paket file.</p>
+    </div>
+  </section>
+  <div class="footer">TEMPERATURE ESCAPE ROOM • LEARNING BY INVESTIGATION • MAN 4 KEDIRI</div>
+</div>
+<script>
+window.GSHEET_URL = "https://script.google.com/macros/s/AKfycbzPHWJHG8iZBfH4NhawDmYADC79p_3OVbFvWPQPlBJKg4AHCUgENnSMVTytaoa-aeKYQQ/exec";
+const QUESTIONS = [
+{room:1,diff:"MUDAH",q:"Besaran yang menyatakan derajat panas atau dingin suatu benda dan berkaitan dengan energi kinetik rata-rata partikel adalah ...",o:["Kalor","Suhu","Massa jenis","Kapasitas kalor"],a:1,e:"Suhu berkaitan dengan energi kinetik rata-rata partikel. Kalor adalah energi yang berpindah karena perbedaan suhu."},
+{room:1,diff:"MUDAH",q:"Alat yang digunakan untuk mengukur suhu secara objektif adalah ...",o:["Barometer","Higrometer","Termometer","Dinamometer"],a:2,e:"Termometer digunakan untuk mengukur suhu. Barometer mengukur tekanan udara, higrometer kelembapan, dan dinamometer gaya."},
+{room:1,diff:"MUDAH",q:"Dua benda berada dalam kesetimbangan termal jika ...",o:["Massanya sama","Volumenya sama","Tidak ada perpindahan kalor netto di antara keduanya","Keduanya terbuat dari bahan yang sama"],a:2,e:"Kesetimbangan termal tercapai ketika suhu kedua sistem sama sehingga tidak ada perpindahan kalor netto."},
+{room:1,diff:"SEDANG",q:"Mengapa sentuhan tangan bukan cara yang andal untuk menentukan suhu suatu benda?",o:["Kulit tidak memiliki reseptor","Sensasi dipengaruhi kondisi awal/adaptasi reseptor kulit","Semua benda terasa sama","Suhu tidak dapat diukur"],a:1,e:"Reseptor termal kulit beradaptasi. Karena itu, sensasi panas atau dingin bersifat subjektif dan tidak menggantikan pengukuran termometer."},
+{room:1,diff:"SEDANG",q:"Termometer bekerja dengan memanfaatkan perubahan sifat fisis zat yang terukur terhadap suhu. Contoh sifat tersebut adalah ...",o:["Warna semua benda selalu berubah","Volume atau hambatan listrik bahan tertentu","Massa benda selalu bertambah","Bentuk benda selalu menjadi lingkaran"],a:1,e:"Termometer dapat memanfaatkan pemuaian cairan, perubahan hambatan listrik, tegangan termoelektrik, atau sifat fisis lain yang terkalibrasi."},
+{room:2,diff:"MUDAH",q:"Suhu 0°C setara dengan ...",o:["0 K","100 K","273,15 K","32 K"],a:2,e:"Konversi Celsius ke Kelvin: T(K) = t(°C) + 273,15. Jadi 0°C = 273,15 K."},
+{room:2,diff:"SEDANG",q:"Suhu 40°C sama dengan ... pada skala Fahrenheit.",o:["72°F","96°F","104°F","112°F"],a:2,e:"F = (9/5 × 40) + 32 = 72 + 32 = 104°F."},
+{room:2,diff:"SEDANG",q:"Suhu 25°C setara dengan ... pada skala Réaumur.",o:["16°R","20°R","25°R","32°R"],a:1,e:"R = 4/5 × C = 4/5 × 25 = 20°R."},
+{room:2,diff:"SEDANG",q:"Suhu suatu benda 86°F. Berapakah suhu tersebut dalam Celsius?",o:["20°C","25°C","30°C","35°C"],a:2,e:"C = 5/9(F − 32) = 5/9(86 − 32) = 30°C."},
+{room:2,diff:"MENANTANG",q:"Suhu ruang laboratorium 300 K. Dengan pendekatan 273 untuk selisih skala Kelvin-Celsius, suhu ruang tersebut sekitar ...",o:["17°C","27°C","37°C","300°C"],a:1,e:"t = T − 273 = 300 − 273 = 27°C. Untuk ketelitian lebih tinggi gunakan 273,15."},
+{room:3,diff:"SEDANG",q:"Sebuah termometer X menunjukkan 10°X pada titik beku air dan 110°X pada titik didih air. Jika suhu benda 40°C, pembacaan termometer X adalah ...",o:["40°X","50°X","60°X","70°X"],a:2,e:"Skala linier: X = 10 + (110−10)×40/100 = 50°X. Perhatikan: hasil yang benar adalah 50°X.",fix:1},
+{room:3,diff:"MENANTANG",q:"Termometer Y memiliki titik tetap bawah −20°Y dan titik tetap atas 180°Y. Ketika menunjukkan 80°Y, suhu Celsius yang diukur adalah ...",o:["40°C","45°C","50°C","60°C"],a:2,e:"C/100 = (Y−(−20))/(180−(−20)) = 100/200 × 100? Untuk Y=80: C = (80+20)/2 = 50°C."},
+{room:3,diff:"MENANTANG",q:"Termometer yang baik harus memiliki skala yang mudah dibaca, peka, dan terkalibrasi. Makna kalibrasi adalah ...",o:["Memperbesar ukuran termometer","Membandingkan dan menetapkan skala terhadap acuan suhu yang diketahui","Mengubah semua suhu menjadi nol","Mengganti cairan setiap kali digunakan"],a:1,e:"Kalibrasi menetapkan hubungan pembacaan alat dengan standar/acuan yang diketahui agar hasil pengukuran dapat dipercaya."},
+{room:3,diff:"HOTS",q:"Termometer A dan B dimasukkan ke dalam air yang sama. A menunjukkan 28°C dan B menunjukkan 31°C. Langkah ilmiah paling tepat sebelum menyimpulkan suhu air adalah ...",o:["Memilih angka yang lebih besar","Mengambil nilai rata-rata tanpa pemeriksaan","Memeriksa kalibrasi, kondisi alat, dan mengulang pengukuran dengan prosedur sama","Menganggap kedua alat pasti benar"],a:2,e:"Perbedaan pembacaan menuntut pemeriksaan kalibrasi, resolusi, waktu respons, dan prosedur. Pengulangan membantu menilai konsistensi."},
+{room:3,diff:"HOTS",q:"Dua termometer berskala linier dikalibrasi pada titik es dan titik didih air. Termometer P memiliki jarak skala 100 bagian, sedangkan Q 150 bagian untuk rentang suhu yang sama. Pernyataan yang tepat adalah ...",o:["Q selalu lebih akurat","P pasti lebih akurat","Satu bagian skala Q mewakili perubahan suhu lebih kecil","Satu bagian skala P mewakili perubahan suhu lebih kecil"],a:2,e:"Rentang suhu sama dibagi 150 bagian menghasilkan interval per bagian lebih kecil daripada dibagi 100. Resolusi skala lebih rapat, tetapi akurasi tetap bergantung pada kualitas dan kalibrasi alat."},
+{room:4,diff:"HOTS",q:"Dua benda A dan B memiliki suhu sama, tetapi massa A dua kali massa B. Keduanya terbuat dari bahan yang sama. Pernyataan yang paling tepat adalah ...",o:["Energi dalam total keduanya pasti sama","Suhu A dua kali suhu B","Energi dalam total A dapat lebih besar karena jumlah partikelnya lebih banyak","Kalor pasti mengalir dari A ke B"],a:2,e:"Pada keadaan dan bahan yang sebanding, benda bermassa lebih besar memiliki lebih banyak partikel sehingga energi dalam totalnya dapat lebih besar. Suhu tidak sama dengan energi total."},
+{room:4,diff:"HOTS",q:"Air bersuhu 20°C dan 60°C dicampur dalam wadah terisolasi. Setelah beberapa saat, suhu campuran menjadi 40°C. Kesimpulan yang paling tepat adalah ...",o:["Kalor berpindah dari air 20°C ke air 60°C","Air panas menerima kalor dari air dingin","Kalor berpindah netto dari air 60°C ke air 20°C hingga tercapai kesetimbangan termal","Tidak terjadi perpindahan energi"],a:2,e:"Kalor berpindah netto dari bagian bersuhu lebih tinggi ke bagian bersuhu lebih rendah sampai keduanya mencapai suhu setimbang."},
+{room:4,diff:"HOTS",q:"Seorang siswa menyatakan, “Benda yang terasa lebih dingin pasti memiliki suhu lebih rendah.” Tanggapan ilmiah terbaik adalah ...",o:["Benar untuk semua bahan","Tidak selalu; sensasi juga dipengaruhi konduktivitas termal dan kondisi sentuhan","Benar jika benda berwarna gelap","Salah karena suhu tidak dapat diukur"],a:1,e:"Dua benda pada suhu sama dapat terasa berbeda karena laju perpindahan kalor dari kulit berbeda. Logam terasa lebih dingin daripada kayu pada suhu ruang karena konduktivitas termalnya lebih tinggi."},
+{room:4,diff:"HOTS",q:"Untuk menguji apakah sebuah termometer menunjukkan hasil yang konsisten, siswa mengukur suhu air yang stabil sebanyak lima kali dengan prosedur sama. Data yang paling menunjukkan presisi adalah ...",o:["28,0; 28,1; 28,0; 28,1; 28,0°C","25; 28; 31; 34; 37°C","20; 25; 30; 35; 40°C","27; 29; 31; 33; 35°C"],a:0,e:"Hasil yang berdekatan menunjukkan presisi/keterulangan tinggi. Presisi berbeda dari akurasi, yang memerlukan pembandingan terhadap nilai acuan."},
+{room:4,diff:"HOTS",q:"Sebuah sensor suhu digital membaca 37,8°C, sedangkan termometer acuan terkalibrasi membaca 37,2°C pada kondisi yang sama. Keputusan terbaik dalam laporan praktikum adalah ...",o:["Mengubah data agar sama","Mencatat kedua hasil, memeriksa sensor, dan membahas kemungkinan galat atau bias","Menghapus hasil termometer acuan","Menyimpulkan semua termometer tidak berguna"],a:1,e:"Data harus dilaporkan secara jujur. Perbedaan dapat berasal dari kalibrasi, ketelitian, waktu respons, atau posisi sensor."}
+];
+// Fix any intentionally reviewed answer keys before play
+QUESTIONS[10].a=1;
+let student="",klass="",index=0,score=0,correct=0,startTime=0,answers=[],finished=false;
+const $=id=>document.getElementById(id);
+function show(id){["home","game","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo({top:0,behavior:"smooth"});}
+function start(){student=$("studentName").value.trim();klass=$("studentClass").value.trim();if(!student||!klass){alert("Isi nama lengkap dan kelas terlebih dahulu.");return;}index=0;score=0;correct=0;answers=[];finished=false;startTime=Date.now();$("agentHud").textContent="AGEN: "+student;$("scoreHud").textContent="0";show("game");render();}
+function render(){const q=QUESTIONS[index];$("roomTag").textContent="ROOM 0"+q.room;$("levelTag").textContent=q.diff;$("roomTitle").textContent=["","TEMPERATURE CODE","FOUR SCALES","CALIBRATION ROOM","FINAL MYSTERY"][q.room];$("countHud").textContent=String(index+1).padStart(2,"0")+"/20";$("progressBar").style.width=((index)/20*100)+"%";$("questionText").textContent=q.q;$("feedback").className="feedback hidden";$("feedback").textContent="";$("nextBtn").disabled=true;$("nextBtn").textContent=index===19?"LIHAT HASIL →":"LANJUTKAN →";$("options").innerHTML="";
+q.o.forEach((v,i)=>{const b=document.createElement("button");b.className="option";b.innerHTML='<span class="letter">'+String.fromCharCode(65+i)+'</span><span></span>';b.querySelector("span:last-child").textContent=v;b.addEventListener("click",()=>answer(i));$("options").appendChild(b);});}
+function answer(choice){if(answers[index])return;const q=QUESTIONS[index],ok=choice===q.a;answers[index]={choice,correct:ok};if(ok){score+=5;correct++;}$("scoreHud").textContent=score;[...$("options").children].forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add("correct");if(i===choice&&!ok)b.classList.add("wrong");});const f=$("feedback");f.className="feedback "+(ok?"good":"bad");f.innerHTML="<b>"+(ok?"✓ TEPAT! +5 POIN":"✕ BELUM TEPAT")+"</b><br>"+q.e;$("nextBtn").disabled=false;}
+function next(){if(!answers[index])return;if(index<19){index++;render();}else finish();}
+function duration(){let s=Math.floor((Date.now()-startTime)/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+function finish(){finished=true;$("progressBar").style.width="100%";const dur=duration(),grade=score>=85?"SANGAT BAIK":score>=70?"BAIK":score>=55?"CUKUP":"PERLU LATIHAN";$("resultName").textContent=student+" • "+klass;$("finalScore").textContent=score;$("correctStat").textContent=correct+"/20";$("durationStat").textContent=dur;$("gradeStat").textContent=grade;$("resultMessage").textContent=score>=85?"Luar biasa, Agen! Kamu berhasil memulihkan sistem laboratorium.":score>=70?"Misi berhasil diselesaikan. Periksa kembali pembahasan untuk memperkuat konsep.":"Misi selesai. Pelajari umpan balik dan coba kembali untuk meningkatkan pemahaman.";
+const record={timestamp:new Date().toISOString(),name:student,className:klass,score,correct,total:20,duration:dur,grade,answers:answers.map((a,i)=>({question:i+1,selected:a.choice,correct:a.correct}))};localStorage.setItem("temperatureEscapeLatest",JSON.stringify(record));let all=JSON.parse(localStorage.getItem("temperatureEscapeRecords")||"[]");all.push(record);localStorage.setItem("temperatureEscapeRecords",JSON.stringify(all));$("saveStatus").textContent="Hasil tersimpan di perangkat ini. "+(window.GSHEET_URL?"Mengirim ke rekap guru...":"Hubungkan Google Sheets untuk rekap terpusat.");show("result");sendToSheet(record);}
+async function sendToSheet(record){if(!window.GSHEET_URL||window.GSHEET_URL.includes("TEMPEL_URL"))return;$("saveStatus").textContent="Mengirim hasil ke Google Sheets...";try{await fetch(window.GSHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(record)});$("saveStatus").textContent="Permintaan pengiriman telah dikirim. Periksa Google Sheets untuk memastikan data masuk.";}catch(e){$("saveStatus").textContent="Pengiriman online gagal. Hasil tetap tersimpan di perangkat ini; unduh CSV sebagai cadangan.";}}
+function csvDownload(){const r=JSON.parse(localStorage.getItem("temperatureEscapeLatest")||"{}");const rows=[["Waktu","Nama","Kelas","Skor","Benar","Total","Durasi","Kategori"],[r.timestamp,r.name,r.className,r.score,r.correct,r.total,r.duration,r.grade]];const csv=rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="hasil-temperature-escape-room.csv";a.click();URL.revokeObjectURL(url);}
+$("startBtn").addEventListener("click",start);$("nextBtn").addEventListener("click",next);$("quitBtn").addEventListener("click",()=>{if(confirm("Akhiri misi sekarang? Progres yang belum selesai tidak masuk rekap."))show("home");});$("downloadBtn").addEventListener("click",csvDownload);$("retryBtn").addEventListener("click",()=>{show("home");$("studentName").value=student;$("studentClass").value=klass;});
+</script>
+</body></html>
